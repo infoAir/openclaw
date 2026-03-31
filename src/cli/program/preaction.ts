@@ -68,7 +68,12 @@ export function registerPreActionHooks(program: Command, programVersion: string)
     if (!verbose) {
       process.env.NODE_NO_WARNINGS ??= "1";
     }
-    if (commandPath[0] === "doctor" || commandPath[0] === "completion") {
+    if (
+      commandPath[0] === "doctor" ||
+      commandPath[0] === "completion" ||
+      commandPath[0] === "council-mcp" ||
+      commandPath[0] === "gateway-mcp"
+    ) {
       return;
     }
     const { ensureConfigReady } = await import("./config-guard.js");

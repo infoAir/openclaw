@@ -77,6 +77,8 @@ describe("registerPreActionHooks", () => {
     program.command("status").action(async () => {});
     program.command("doctor").action(async () => {});
     program.command("completion").action(async () => {});
+    program.command("council-mcp").action(async () => {});
+    program.command("gateway-mcp").action(async () => {});
     program.command("update").action(async () => {});
     program.command("channels").action(async () => {});
     program.command("directory").action(async () => {});
@@ -125,7 +127,7 @@ describe("registerPreActionHooks", () => {
     expect(ensurePluginRegistryLoadedMock).toHaveBeenCalledTimes(1);
   });
 
-  it("skips config guard for doctor and completion commands", async () => {
+  it("skips config guard for doctor, completion, council-mcp, and gateway-mcp commands", async () => {
     await runCommand({
       parseArgv: ["doctor"],
       processArgv: ["node", "openclaw", "doctor"],
@@ -133,6 +135,14 @@ describe("registerPreActionHooks", () => {
     await runCommand({
       parseArgv: ["completion"],
       processArgv: ["node", "openclaw", "completion"],
+    });
+    await runCommand({
+      parseArgv: ["council-mcp"],
+      processArgv: ["node", "openclaw", "council-mcp"],
+    });
+    await runCommand({
+      parseArgv: ["gateway-mcp"],
+      processArgv: ["node", "openclaw", "gateway-mcp"],
     });
 
     expect(ensureConfigReadyMock).not.toHaveBeenCalled();

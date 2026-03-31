@@ -202,6 +202,32 @@ const coreEntries: CoreCliEntry[] = [
       mod.registerBrowserCli(program);
     },
   },
+  {
+    commands: [
+      {
+        name: "council-mcp",
+        description: "Serve the Breathwork Council MCP thin bridge over stdio",
+        hasSubcommands: false,
+      },
+    ],
+    register: async ({ program }) => {
+      const mod = await import("./register.council-mcp.js");
+      mod.registerCouncilMcpCommand(program);
+    },
+  },
+  {
+    commands: [
+      {
+        name: "gateway-mcp",
+        description: "Serve the repo-hosted OpenClaw gateway MCP contract over stdio",
+        hasSubcommands: false,
+      },
+    ],
+    register: async ({ program }) => {
+      const mod = await import("./register.gateway-mcp.js");
+      mod.registerGatewayMcpCommand(program);
+    },
+  },
 ];
 
 function collectCoreCliCommandNames(predicate?: (command: CoreCliCommandDescriptor) => boolean) {
